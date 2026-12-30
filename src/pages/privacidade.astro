@@ -1,0 +1,157 @@
+---
+import Layout from '@layouts/Layout.astro';
+import Header from '@components/Header.astro';
+import Footer from '@components/Footer.astro';
+import WhatsappFlutuante from '@components/WhatsappFlutuante.astro';
+import { cliente, getRedesSociais } from '@data/cliente';
+
+const { identidade, contactos } = cliente;
+const fundador = identidade.fundador?.trim();
+const email = contactos.email?.trim();
+const livroReclamacoesUrl = contactos.livroReclamacoesUrl?.trim();
+const redesSociais = getRedesSociais(contactos);
+const ligacoesExternas = [
+  'Google Maps',
+  ...redesSociais.map((r) => r.plataforma),
+  'WhatsApp',
+  ...(livroReclamacoesUrl ? ['Livro de Reclamações Eletrónico'] : []),
+];
+const formatarLista = (itens: string[]): string => {
+  if (itens.length <= 1) return itens.join('');
+  return `${itens.slice(0, -1).join(', ')} e ${itens[itens.length - 1]}`;
+};
+---
+
+<Layout
+  title={`Política de Privacidade — ${identidade.nome}`}
+  description={`Como a ${identidade.nome} trata os dados enviados através deste site, em conformidade com o RGPD.`}
+>
+  <Header />
+  <main class="mx-auto max-w-3xl px-4 py-20 sm:px-6 lg:py-28">
+    <a
+      href="/"
+      class="inline-flex items-center gap-2 text-sm text-[#A1A1AA] transition hover:text-[#FAFAFA]"
+    >
+      <span aria-hidden="true">←</span>
+      <span>Voltar à página inicial</span>
+    </a>
+
+    <h1 class="mt-8 font-display text-3xl font-bold tracking-tight text-[#FAFAFA] md:text-5xl">
+      Política de Privacidade
+    </h1>
+    <p class="mt-4 text-sm text-[#A1A1AA]">Última atualização: dezembro de 2026</p>
+
+    <section class="mt-12">
+      <h2 class="font-display text-xl font-semibold text-[#FAFAFA]">
+        1. Responsável pelo tratamento
+      </h2>
+      <p class="mt-3 leading-relaxed text-[#A1A1AA]">
+        O responsável pelo tratamento dos dados relacionados com este site é a{' '}
+        <strong class="font-medium text-[#FAFAFA]">{identidade.nome}</strong>
+        {fundador && <> ({fundador})</>},
+        com instalações em {contactos.moradaLinha}. Pode contactar-nos diretamente através do
+        telefone ou WhatsApp{' '}
+        <a
+          href={`tel:${contactos.telefoneHref}`}
+          class="text-[#FAFAFA] underline underline-offset-4 transition hover:text-marca-brilho"
+        >
+          {contactos.telefoneDisplay}
+        </a>
+        {email && (
+          <>
+            {' '}ou por email em{' '}
+            <a
+              href={`mailto:${email}`}
+              class="text-[#FAFAFA] underline underline-offset-4 transition hover:text-marca-brilho"
+            >
+              {email}
+            </a>
+          </>
+        )}
+        .
+      </p>
+    </section>
+
+    <section class="mt-12">
+      <h2 class="font-display text-xl font-semibold text-[#FAFAFA]">
+        2. Site estático e sem cookies publicitários
+      </h2>
+      <p class="mt-3 leading-relaxed text-[#A1A1AA]">
+        Este site é estático: não utiliza cookies publicitários, não realiza rastreamento nem
+        recorre a ferramentas de análise de terceiros. Os tipos de letra são alojados no próprio
+        site, sem pedidos externos para carregamento tipográfico. O fornecedor de alojamento
+        (Cloudflare) pode registar dados técnicos essenciais (como o endereço IP) exclusivamente
+        por razões de segurança e funcionamento da rede.
+      </p>
+    </section>
+
+    <section class="mt-12">
+      <h2 class="font-display text-xl font-semibold text-[#FAFAFA]">
+        3. Dados enviados no configurador
+      </h2>
+      <p class="mt-3 leading-relaxed text-[#A1A1AA]">
+        O seu nome, a marca/modelo da viatura e as opções selecionadas no configurador{' '}
+        <strong class="font-medium text-[#FAFAFA]">
+          não são guardados nem enviados para nenhum servidor deste site
+        </strong>
+        . Estes dados servem apenas para compor uma mensagem que abre na aplicação WhatsApp do
+        próprio utilizador e só chegam à {identidade.nome} se carregar em enviar.
+      </p>
+      <p class="mt-3 leading-relaxed text-[#A1A1AA]">
+        Quando nos contacta, os dados são utilizados exclusivamente para responder diretamente ao
+        seu pedido de orçamento via WhatsApp ou telefone. A utilização do WhatsApp (Meta) rege-se
+        pela política de privacidade própria da plataforma.
+      </p>
+    </section>
+
+    <section class="mt-12">
+      <h2 class="font-display text-xl font-semibold text-[#FAFAFA]">4. Conservação dos dados</h2>
+      <p class="mt-3 leading-relaxed text-[#A1A1AA]">
+        As informações partilhadas via WhatsApp ou telefone são conservadas apenas pelo tempo
+        necessário para responder ao pedido de orçamento e, se aplicável, prestar o serviço
+        solicitado ou cumprir obrigações legais.
+      </p>
+    </section>
+
+    <section class="mt-12">
+      <h2 class="font-display text-xl font-semibold text-[#FAFAFA]">
+        5. Os seus direitos (RGPD)
+      </h2>
+      <p class="mt-3 leading-relaxed text-[#A1A1AA]">
+        Nos termos do Regulamento Geral sobre a Proteção de Dados (RGPD), tem o direito de acesso,
+        retificação, apagamento, limitação do tratamento, oposição e portabilidade dos seus dados
+        pessoais, podendo exercê-los através do contacto indicado na secção 1. Tem também o direito
+        de apresentar reclamação junto da Comissão Nacional de Proteção de Dados (
+        <a
+          href="https://www.cnpd.pt/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-[#FAFAFA] underline underline-offset-4 transition hover:text-marca-brilho"
+        >
+          www.cnpd.pt
+        </a>
+        ).
+      </p>
+    </section>
+
+    <section class="mt-12">
+      <h2 class="font-display text-xl font-semibold text-[#FAFAFA]">6. Ligações externas</h2>
+      <p class="mt-3 leading-relaxed text-[#A1A1AA]">
+        Este site inclui ligações para serviços externos ({formatarLista(ligacoesExternas)}), os
+        quais dispõem das suas próprias políticas de privacidade e termos de utilização.
+      </p>
+    </section>
+
+    <div class="mt-14 border-t border-white/10 pt-8">
+      <a
+        href="/"
+        class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-6 py-3 text-sm font-semibold text-[#FAFAFA] transition hover:bg-white/10"
+      >
+        <span aria-hidden="true">←</span>
+        <span>Voltar à página inicial</span>
+      </a>
+    </div>
+  </main>
+  <Footer />
+  <WhatsappFlutuante />
+</Layout>

@@ -1,0 +1,24 @@
+---
+interface Props {
+  eyebrow: string;
+  titulo: string;
+  subtitulo?: string;
+  align?: 'left' | 'center';
+}
+
+const { eyebrow, titulo, subtitulo, align = 'left' } = Astro.props;
+const isCenter = align === 'center';
+---
+
+<div data-reveal class={isCenter ? 'mx-auto max-w-2xl text-center' : 'max-w-2xl'}>
+  <p
+    class={`flex items-center gap-3 text-xs font-medium uppercase tracking-[0.22em] text-[#A1A1AA] ${isCenter ? 'justify-center' : ''}`}
+  >
+    <span class="h-px w-8 bg-marca" aria-hidden="true"></span>
+    <span>{eyebrow}</span>
+  </p>
+  <h2 class="mt-4 font-display text-3xl font-bold tracking-tight text-[#FAFAFA] md:text-5xl">
+    {titulo}
+  </h2>
+  {subtitulo && <p class="mt-4 text-base leading-relaxed text-[#A1A1AA]">{subtitulo}</p>}
+</div>

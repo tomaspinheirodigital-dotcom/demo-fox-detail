@@ -1,0 +1,483 @@
+---
+import { cliente } from '@data/cliente';
+import SectionHeading from '@components/SectionHeading.astro';
+
+const { configurador, servicos, contactos, identidade } = cliente;
+const servicoPadraoObj = servicos.find((s) => s.id === configurador.servicoPadrao);
+const duracaoInicial = servicoPadraoObj?.duracao ?? 'Sob consulta';
+const placeholderNome = configurador.placeholderNome?.trim() || 'Ex.: João Ferreira';
+const placeholderViatura = configurador.placeholderViatura?.trim() || 'Ex.: Marca e Modelo';
+const configData = JSON.stringify({
+  numero: contactos.whatsappNumero,
+  marca: identidade.nome,
+  padrao: configurador.servicoPadrao,
+  servicos: servicos.map((s) => ({
+    id: s.id,
+    titulo: s.titulo,
+    duracaoMinutos: s.duracaoMinutos,
+    inclui: s.inclui ?? [],
+    ...(s.precoDestaque?.trim() ? { precoDestaque: s.precoDestaque.trim() } : {}),
+  })),
+  portes: configurador.portes,
+  extras: configurador.extras,
+});
+const inputClass =
+  'mt-1.5 w-full rounded-lg border border-white/10 bg-[#050505] px-3.5 py-3 text-base text-[#FAFAFA] placeholder:text-[#A1A1AA]/60 focus:border-marca-borda focus:outline-none sm:text-sm';
+---
+
+<section id="configurador" class="border-t border-white/10 bg-[#0E0E10] py-20 lg:py-28">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <SectionHeading
+      eyebrow={configurador.eyebrow}
+      titulo={configurador.titulo}
+      subtitulo={configurador.subtitulo}
+    />
+
+    <form
+      id="configurador-form"
+      novalidate
+      data-config={configData}
+      class="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-12"
+    >
+      <!-- Coluna Esquerda: Escolhas interativas -->
+      <div data-reveal-group class="space-y-10 lg:col-span-7">
+        <!-- Passo 01 · Porte -->
+        <fieldset data-reveal>
+          <legend class="w-full">
+            <span class="block font-display text-xs tracking-[0.2em] text-marca-brilho">
+              PASSO 01
+            </span>
+            <span class="mt-1 block font-display text-xl font-semibold text-[#FAFAFA]">
+              Porte da Viatura
+            </span>
+          </legend>
+          <div class="mt-4 grid grid-cols-2 gap-3">
+            {configurador.portes.map((porte) => (
+              <label class="card-interativo relative flex cursor-pointer items-center justify-center rounded-xl border border-white/10 bg-[#121215] px-3 py-3.5 text-center text-sm font-medium text-[#A1A1AA] has-[:checked]:border-marca-borda has-[:checked]:bg-marca/10 has-[:checked]:text-[#FAFAFA] has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-marca/60 sm:px-4 sm:py-4">
+                <input type="radio" name="porte" value={porte.id} class="sr-only" />
+                <span>{porte.label}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <!-- Passo 02 · Serviços -->
+        <fieldset data-reveal>
+          <legend class="flex w-full items-end justify-between gap-4">
+            <span>
+              <span class="block font-display text-xs tracking-[0.2em] text-marca-brilho">
+                PASSO 02
+              </span>
+              <span class="mt-1 block font-display text-xl font-semibold text-[#FAFAFA]">
+                Serviços Pretendidos
+              </span>
+            </span>
+            <span class="text-xs text-[#A1A1AA]">Seleção múltipla</span>
+          </legend>
+          <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {servicos.map((servico) => (
+              <label class="card-interativo group flex cursor-pointer items-start gap-3 rounded-xl border border-white/10 bg-[#121215] p-4 has-[:checked]:border-marca-borda has-[:checked]:bg-marca/10 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-marca/60">
+                <input
+                  type="checkbox"
+                  name="servicos"
+                  value={servico.id}
+                  checked={servico.id === configurador.servicoPadrao}
+                  class="sr-only"
+                />
+                <span
+                  class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border border-white/20 transition group-has-[:checked]:border-marca-borda group-has-[:checked]:bg-marca"
+                  aria-hidden="true"
+                >
+                  <svg
+                    class="h-3.5 w-3.5 text-cta-texto opacity-0 transition group-has-[:checked]:opacity-100"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="3"
+                  >
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                  </svg>
+                </span>
+                <span>
+                  <span class="block text-sm font-medium text-[#FAFAFA]">{servico.titulo}</span>
+                  <span class="mt-0.5 block text-xs text-[#A1A1AA]">
+                    {servico.duracao}
+                    {servico.precoDestaque?.trim() && (
+                      <span class="font-semibold text-marca-brilho">
+                        {' '}
+                        · {servico.precoDestaque}
+                      </span>
+                    )}
+                  </span>
+                </span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <!-- Passo 03 · Extras -->
+        <fieldset data-reveal>
+          <legend class="flex w-full items-end justify-between gap-4">
+            <span>
+              <span class="block font-display text-xs tracking-[0.2em] text-marca-brilho">
+                PASSO 03
+              </span>
+              <span class="mt-1 block font-display text-xl font-semibold text-[#FAFAFA]">
+                Extras &amp; Necessidades Específicas
+              </span>
+            </span>
+            <span class="text-xs text-[#A1A1AA]">Opcional</span>
+          </legend>
+          <div class="mt-4 flex flex-wrap gap-2">
+            {configurador.extras.map((extra) => (
+              <label class="card-interativo cursor-pointer rounded-full border border-white/10 bg-[#121215] px-4 py-2 text-sm text-[#A1A1AA] has-[:checked]:border-marca-borda has-[:checked]:bg-marca/10 has-[:checked]:text-[#FAFAFA] has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-marca/60">
+                <input type="checkbox" name="extras" value={extra.id} class="sr-only" />
+                <span>{extra.label}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      </div>
+
+      <!-- Coluna Direita: Resumo sticky + Envio WhatsApp -->
+      <aside class="lg:col-span-5">
+        <div
+          data-reveal
+          class="card-interativo rounded-2xl border border-white/10 bg-[#121215] p-6 sm:p-8 lg:sticky lg:top-24"
+        >
+          <div class="flex items-baseline justify-between gap-4">
+            <h3 class="font-display text-lg font-semibold text-[#FAFAFA]">Resumo do Pedido</h3>
+            <span class="text-xs text-[#A1A1AA]">Atualiza em tempo real</span>
+          </div>
+
+          <div aria-live="polite" class="mt-6">
+            <dl class="space-y-4">
+              <div>
+                <dt class="text-xs uppercase tracking-[0.16em] text-[#A1A1AA]">Porte</dt>
+                <dd id="cfg-porte" class="mt-1 text-sm font-medium text-[#A1A1AA]">Por escolher</dd>
+              </div>
+              <div>
+                <dt class="text-xs uppercase tracking-[0.16em] text-[#A1A1AA]">Serviços</dt>
+                <dd>
+                  <ul id="cfg-servicos" class="mt-2 flex flex-wrap gap-2"></ul>
+                </dd>
+              </div>
+              <div>
+                <dt class="text-xs uppercase tracking-[0.16em] text-[#A1A1AA]">Extras</dt>
+                <dd>
+                  <ul id="cfg-extras" class="mt-2 flex flex-wrap gap-2"></ul>
+                </dd>
+              </div>
+            </dl>
+
+            <div class="mt-6 border-t border-white/10 pt-5">
+              <p class="text-xs uppercase tracking-[0.16em] text-[#A1A1AA]">
+                Duração Média Estimada
+              </p>
+              <p id="cfg-duracao" class="mt-1 font-display text-3xl font-bold text-[#FAFAFA]">
+                {duracaoInicial}
+              </p>
+              <p id="cfg-nota" class="mt-1 hidden text-xs text-[#A1A1AA]">
+                Inclui serviço sob consulta — tempo confirmado após avaliação.
+              </p>
+            </div>
+          </div>
+
+          <div class="mt-6 space-y-4 border-t border-white/10 pt-6">
+            <div>
+              <label for="cfg-nome" class="block text-xs font-medium text-[#FAFAFA]">
+                O seu nome
+              </label>
+              <input
+                id="cfg-nome"
+                name="nome"
+                type="text"
+                autocomplete="name"
+                required
+                placeholder={placeholderNome}
+                class={inputClass}
+              />
+            </div>
+
+            <div>
+              <label for="cfg-viatura" class="block text-xs font-medium text-[#FAFAFA]">
+                Marca / Modelo da viatura
+              </label>
+              <input
+                id="cfg-viatura"
+                name="viatura"
+                type="text"
+                required
+                placeholder={placeholderViatura}
+                class={inputClass}
+              />
+            </div>
+
+            <p id="cfg-erro" role="alert" class="hidden text-sm text-marca-brilho"></p>
+
+            <button
+              type="submit"
+              class="btn-sheen inline-flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-full bg-cta-fundo px-6 py-3.5 text-sm font-semibold text-cta-texto shadow-lg shadow-cta-fundo/20 transition hover:bg-marca-hover hover:text-cta-hover-texto sm:text-base"
+            >
+              <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12.031 2C6.508 2 2.028 6.479 2.028 12.002c0 1.763.46 3.485 1.334 5.004L2 22l5.115-1.341a9.97 9.97 0 004.916 1.292h.004c5.522 0 10.002-4.48 10.002-10.002C22.037 6.479 17.554 2 12.031 2zm5.825 14.212c-.244.687-1.428 1.314-1.976 1.394-.503.073-1.156.104-1.864-.122-.43-.137-.983-.32-1.693-.627-2.978-1.285-4.922-4.294-5.07-4.492-.149-.198-1.21-1.611-1.21-3.073 0-1.462.765-2.181 1.037-2.478.272-.298.594-.372.792-.372.198 0 .396.002.569.01.183.009.429-.07.671.512.247.595.842 2.056.916 2.205.074.149.124.322.025.52-.099.198-.149.322-.297.496-.148.173-.312.387-.446.52-.148.148-.302.31-.13.607.173.298.769 1.269 1.652 2.057 1.135 1.012 2.092 1.326 2.389 1.474.297.149.471.124.644-.074.173-.198.742-.866.94-1.164.198-.298.396-.248.668-.149.272.1 1.732.817 2.029.966.297.149.495.223.569.347.074.124.074.719-.17 1.406z" />
+              </svg>
+              <span>Pedir Orçamento no WhatsApp</span>
+            </button>
+
+            <p class="text-center text-xs leading-relaxed text-[#A1A1AA]">
+              Os seus dados são usados apenas para responder a este pedido de orçamento. Consulte a
+              nossa{' '}
+              <a href="/privacidade" class="underline underline-offset-4 transition hover:text-[#FAFAFA]">
+                Política de Privacidade
+              </a>
+              .
+            </p>
+            <p class="text-center text-xs text-[#A1A1AA]">
+              Prefere ligar?{' '}
+              <a
+                href={`tel:${contactos.telefoneHref}`}
+                class="font-medium text-[#FAFAFA] transition hover:text-marca-brilho"
+              >
+                {contactos.telefoneDisplay}
+              </a>
+            </p>
+          </div>
+        </div>
+      </aside>
+    </form>
+  </div>
+</section>
+
+<script>
+  import { buildWhatsappUrl } from '@utils/links';
+
+  interface CfgServico {
+    id: string;
+    titulo: string;
+    duracaoMinutos: [number, number] | null;
+    inclui: string[];
+    precoDestaque?: string;
+  }
+  interface CfgOpcao {
+    id: string;
+    label: string;
+    minutos?: [number, number];
+    sobConsulta?: boolean;
+    fator?: number;
+  }
+  interface CfgData {
+    numero: string;
+    marca: string;
+    padrao: string;
+    servicos: CfgServico[];
+    portes: CfgOpcao[];
+    extras: CfgOpcao[];
+  }
+
+  const fmt = (m: number): string => {
+    const h = Math.floor(m / 60);
+    const r = m % 60;
+    if (h === 0) return `${r}m`;
+    return r ? `${h}h${String(r).padStart(2, '0')}` : `${h}h`;
+  };
+
+  function estimar(
+    cfg: CfgData,
+    servicoIds: string[],
+    extraIds: string[],
+    porteId: string | null
+  ) {
+    const sel = cfg.servicos.filter((s) => servicoIds.includes(s.id));
+    const incluidos = new Set(sel.flatMap((s) => s.inclui));
+    let min = 0;
+    let max = 0;
+    let sobConsulta = false;
+
+    for (const s of sel) {
+      if (incluidos.has(s.id)) continue;
+      if (!s.duracaoMinutos) {
+        sobConsulta = true;
+        continue;
+      }
+      min += s.duracaoMinutos[0];
+      max += s.duracaoMinutos[1];
+    }
+
+    for (const e of cfg.extras.filter((x) => extraIds.includes(x.id))) {
+      if (e.sobConsulta) sobConsulta = true;
+      if (e.minutos) {
+        min += e.minutos[0];
+        max += e.minutos[1];
+      }
+    }
+
+    if (max === 0) {
+      return { label: sel.length || sobConsulta ? 'Sob consulta' : '—', sobConsulta };
+    }
+    if (max <= 330) {
+      const fator = cfg.portes.find((p) => p.id === porteId)?.fator ?? 1;
+      min = Math.max(30, Math.round((min * fator) / 15) * 15);
+      max = Math.max(min, Math.round((max * fator) / 15) * 15);
+      if (max > 360) return { label: '1 dia', sobConsulta };
+      return { label: min === max ? `~${fmt(min)}` : `~${fmt(min)}–${fmt(max)}`, sobConsulta };
+    }
+    if (max <= 480) return { label: '1 dia', sobConsulta };
+    if (max <= 960) return { label: min >= 960 ? '2 dias' : '1 a 2 dias', sobConsulta };
+    return { label: '2 a 3 dias', sobConsulta };
+  }
+
+  const form = document.getElementById('configurador-form') as HTMLFormElement | null;
+  if (form && form.dataset.config) {
+    const cfg = JSON.parse(form.dataset.config) as CfgData;
+    const elPorte = document.getElementById('cfg-porte');
+    const elServicos = document.getElementById('cfg-servicos');
+    const elExtras = document.getElementById('cfg-extras');
+    const elDuracao = document.getElementById('cfg-duracao');
+    const elNota = document.getElementById('cfg-nota');
+    const elErro = document.getElementById('cfg-erro');
+    const nomeInput = document.getElementById('cfg-nome') as HTMLInputElement | null;
+    const viaturaInput = document.getElementById('cfg-viatura') as HTMLInputElement | null;
+
+    let servicosTocados = false;
+
+    const renderTags = (list: HTMLElement | null, labels: string[], emptyText: string) => {
+      if (!list) return;
+      list.textContent = '';
+      if (labels.length === 0) {
+        const li = document.createElement('li');
+        const span = document.createElement('span');
+        span.className = 'text-sm text-[#A1A1AA]';
+        span.textContent = emptyText;
+        li.appendChild(span);
+        list.appendChild(li);
+        return;
+      }
+      for (const label of labels) {
+        const li = document.createElement('li');
+        li.className =
+          'rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-[#FAFAFA]';
+        li.textContent = label;
+        list.appendChild(li);
+      }
+    };
+
+    const setErro = (msg: string) => {
+      if (!elErro) return;
+      elErro.textContent = msg;
+      elErro.classList.toggle('hidden', !msg);
+    };
+
+    const readState = () => {
+      const data = new FormData(form);
+      const porteId = (data.get('porte') as string | null) || null;
+      const servicoIds = data.getAll('servicos').map(String);
+      const extraIds = data.getAll('extras').map(String);
+      return { porteId, servicoIds, extraIds };
+    };
+
+    const atualizar = () => {
+      const { porteId, servicoIds, extraIds } = readState();
+      const porte = cfg.portes.find((p) => p.id === porteId);
+      const servicosLabels = cfg.servicos
+        .filter((s) => servicoIds.includes(s.id))
+        .map((s) => (s.precoDestaque ? `${s.titulo} (${s.precoDestaque})` : s.titulo));
+      const extrasLabels = cfg.extras
+        .filter((e) => extraIds.includes(e.id))
+        .map((e) => e.label);
+
+      if (elPorte) {
+        elPorte.textContent = porte ? porte.label : 'Por escolher';
+        elPorte.classList.toggle('text-[#FAFAFA]', Boolean(porte));
+        elPorte.classList.toggle('text-[#A1A1AA]', !porte);
+      }
+
+      renderTags(elServicos, servicosLabels, 'Nenhum serviço selecionado');
+      renderTags(elExtras, extrasLabels, 'Nenhum');
+
+      const est = estimar(cfg, servicoIds, extraIds, porteId);
+      if (elDuracao) elDuracao.textContent = est.label;
+      elNota?.classList.toggle('hidden', !est.sobConsulta);
+
+      if (porte && servicoIds.length > 0) setErro('');
+    };
+
+    form.addEventListener('change', (event) => {
+      const target = event.target as HTMLInputElement | null;
+      if (event.isTrusted && target?.name === 'servicos') {
+        servicosTocados = true;
+      }
+      atualizar();
+    });
+
+    document.addEventListener('click', (event) => {
+      const target = event.target as HTMLElement | null;
+      const link = target?.closest<HTMLElement>('[data-select-servico]');
+      if (!link) return;
+      const id = link.dataset.selectServico;
+      if (!id) return;
+
+      if (!servicosTocados && id !== cfg.padrao) {
+        const defaultBox = form.querySelector<HTMLInputElement>(
+          `input[name="servicos"][value="${cfg.padrao}"]`
+        );
+        if (defaultBox) defaultBox.checked = false;
+      }
+
+      const box = form.querySelector<HTMLInputElement>(`input[name="servicos"][value="${id}"]`);
+      if (box) box.checked = true;
+      servicosTocados = true;
+      atualizar();
+    });
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const { porteId, servicoIds, extraIds } = readState();
+      const porte = cfg.portes.find((p) => p.id === porteId);
+
+      if (!porte) {
+        setErro('Escolha o porte da viatura (Passo 01).');
+        form.querySelector<HTMLInputElement>('input[name="porte"]')?.focus();
+        return;
+      }
+      if (servicoIds.length === 0) {
+        setErro('Selecione pelo menos um serviço (Passo 02).');
+        form.querySelector<HTMLInputElement>('input[name="servicos"]')?.focus();
+        return;
+      }
+      if (!nomeInput?.reportValidity() || !viaturaInput?.reportValidity()) return;
+
+      setErro('');
+
+      const servicosLabels = cfg.servicos
+        .filter((s) => servicoIds.includes(s.id))
+        .map((s) => (s.precoDestaque ? `${s.titulo} (${s.precoDestaque})` : s.titulo));
+      const extrasLabels = cfg.extras
+        .filter((e) => extraIds.includes(e.id))
+        .map((e) => e.label);
+      const est = estimar(cfg, servicoIds, extraIds, porteId);
+      const nome = nomeInput.value.trim();
+      const viatura = viaturaInput.value.trim();
+
+      const linhas = [
+        `Olá ${cfg.marca}! Gostaria de pedir um orçamento:`,
+        '',
+        `• Nome: ${nome}`,
+        `• Viatura: ${viatura}`,
+        `• Porte: ${porte.label}`,
+        `• Serviços: ${servicosLabels.join(', ')}`,
+        `• Extras: ${extrasLabels.length ? extrasLabels.join(', ') : 'Nenhum'}`,
+        `• Tempo estimado: ${est.label}${est.sobConsulta ? ' (inclui serviço sob consulta)' : ''}`,
+        '',
+        'Aguardo a vossa disponibilidade. Obrigado!',
+      ];
+
+      const url = buildWhatsappUrl(cfg.numero, linhas.join('\n'));
+      const win = window.open(url, '_blank');
+      if (win) win.opener = null;
+      else window.location.href = url;
+    });
+
+    atualizar();
+  }
+</script>

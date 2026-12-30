@@ -1,0 +1,160 @@
+---
+import { cliente } from '@data/cliente';
+import SectionHeading from '@components/SectionHeading.astro';
+
+const { videosInfo, videosEstudio } = cliente;
+const lightboxSet = JSON.stringify(
+  videosEstudio.map((v) => ({
+    type: 'video',
+    src: v.src,
+    poster: v.poster,
+    caption: v.viatura ? `${v.titulo} · ${v.viatura}` : v.titulo,
+  }))
+);
+---
+
+{videosEstudio.length > 0 && (
+<section id="em-acao" class="border-t border-white/10 bg-[#0E0E10] py-20 lg:py-28">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <SectionHeading
+      eyebrow={videosInfo.eyebrow}
+      titulo={videosInfo.titulo}
+      subtitulo={videosInfo.subtitulo}
+      align="center"
+    />
+
+    <div
+      data-reveal-group
+      data-lightbox-set={lightboxSet}
+      class="mx-auto mt-12 grid max-w-3xl grid-cols-2 gap-3 sm:gap-6"
+    >
+      {videosEstudio.map((video, idx) => (
+        <article data-reveal class="flex flex-col">
+          <div class="relative aspect-[9/16] w-full overflow-hidden rounded-2xl border border-white/10 bg-[#050505]">
+            <video
+              data-studio-video
+              poster={video.poster}
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              class="h-full w-full object-cover"
+            >
+              <source src={video.src} type="video/mp4" />
+            </video>
+
+            <div
+              class="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/60 to-transparent"
+              aria-hidden="true"
+            ></div>
+
+            <!-- Controlo discreto de pausa/reproduzir -->
+            <button
+              type="button"
+              data-video-toggle
+              aria-label="Pausar vídeo"
+              aria-pressed="false"
+              class="absolute bottom-3 left-3 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-black/60 text-white backdrop-blur transition hover:border-white/35"
+            >
+              <svg data-icon-pause class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M6 5h4v14H6zM14 5h4v14h-4z" />
+              </svg>
+              <svg data-icon-play class="hidden h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+            </button>
+
+            <!-- Botão expandir para Lightbox -->
+            <button
+              type="button"
+              data-lightbox-index={idx}
+              aria-label={`Ver vídeo em ecrã inteiro: ${video.titulo}`}
+              class="absolute right-3 bottom-3 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-black/60 text-white backdrop-blur transition hover:border-marca-borda"
+            >
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="mt-4">
+            <div class="flex items-baseline gap-2.5">
+              <span class="font-display text-xs tracking-[0.2em] text-[#A1A1AA]">
+                {video.numero}
+              </span>
+              <h3 class="font-display text-sm font-semibold text-[#FAFAFA] sm:text-base">
+                {video.titulo}
+                {video.viatura && (
+                  <span class="font-normal text-[#A1A1AA]"> · {video.viatura}</span>
+                )}
+              </h3>
+            </div>
+            <p class="mt-1.5 hidden text-sm leading-relaxed text-[#A1A1AA] sm:block">
+              {video.descricao}
+            </p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+)}
+
+<script>
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const wrappers = Array.from(document.querySelectorAll<HTMLElement>('#em-acao article'));
+
+  const syncToggle = (btn: HTMLButtonElement | null, paused: boolean) => {
+    if (!btn) return;
+    btn.setAttribute('aria-pressed', String(paused));
+    btn.setAttribute('aria-label', paused ? 'Reproduzir vídeo' : 'Pausar vídeo');
+    btn.querySelector('[data-icon-pause]')?.classList.toggle('hidden', paused);
+    btn.querySelector('[data-icon-play]')?.classList.toggle('hidden', !paused);
+  };
+
+  const videos: HTMLVideoElement[] = [];
+
+  wrappers.forEach((article) => {
+    const video = article.querySelector<HTMLVideoElement>('[data-studio-video]');
+    const toggle = article.querySelector<HTMLButtonElement>('[data-video-toggle]');
+    if (!video) return;
+
+    videos.push(video);
+
+    if (reducedMotion) {
+      video.pause();
+      syncToggle(toggle, true);
+    }
+
+    video.addEventListener('play', () => syncToggle(toggle, false));
+    video.addEventListener('pause', () => syncToggle(toggle, true));
+
+    toggle?.addEventListener('click', () => {
+      if (video.paused) {
+        delete video.dataset.userPaused;
+        video.play().catch(() => {});
+      } else {
+        video.dataset.userPaused = 'true';
+        video.pause();
+      }
+    });
+  });
+
+  if (videos.length > 0 && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const video = entry.target as HTMLVideoElement;
+          if (!entry.isIntersecting) {
+            video.pause();
+          } else if (!video.dataset.userPaused && !reducedMotion) {
+            video.play().catch(() => {});
+          }
+        });
+      },
+      { threshold: 0.25 }
+    );
+    videos.forEach((v) => observer.observe(v));
+  }
+</script>

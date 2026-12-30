@@ -1,0 +1,345 @@
+{
+  "slug": "fox-detail",
+  "siteUrl": "https://demo-fox-detail.tomas-pinheiro-digital.workers.dev",
+  "workerName": "demo-fox-detail",
+  "monogramaFavicon": "FD",
+  "tema": {
+    "principal": "#D4AF37",
+    "brilho": "#F3D36B",
+    "hover": "#B89225",
+    "borda": "#7A6118",
+    "ctaFundo": "#D4AF37",
+    "ctaTexto": "#09090B",
+    "ctaHoverTexto": "#09090B"
+  },
+  "logo": {
+    "src": "/images/logo.webp?v=1",
+    "width": 365,
+    "height": 96,
+    "alt": "Fox Detail",
+    "headerHeightClass": "h-12",
+    "footerHeightClass": "h-16"
+  },
+  "estudio": {
+    "src": "/images/estudio.webp?v=1",
+    "alt": "Audi RS3 branco no interior do estúdio Fox Detail em Viseu",
+    "objectPosition": "object-center"
+  },
+  "heroBarra": {
+    "sloganCurto": "DETAILING & PROTEÇÃO AUTOMÓVEL",
+    "pilares": [
+      "12 Avaliações (5,0 ★)",
+      "Polimento & Proteção",
+      "Atendimento por Marcação"
+    ]
+  },
+  "identidade": {
+    "nome": "Fox Detail",
+    "fundador": "",
+    "slogan": "Estúdio de Detailing Automóvel em Viseu",
+    "moradaRua": "",
+    "codigoPostal": "",
+    "localidade": "Viseu",
+    "zonaAtuacao": "Viseu e Região",
+    "tituloSeo": "Fox Detail — Detailing Automóvel em Viseu",
+    "descricaoSeo": "Estúdio de Detailing Automóvel em Viseu: polimento técnico, correção de pintura, proteção hidrofóbica, lavagem técnica, impermeabilização de capotas e detalhe de interiores. 5,0 ★ no Google (12 avaliações).",
+    "ogImage": "/images/hero.webp?v=1",
+    "ogImageAlt": "Comparação 50/50 de correção de pintura executada na Fox Detail em Viseu"
+  },
+  "contactos": {
+    "telefoneDisplay": "+351 930 466 667",
+    "telefoneHref": "+351930466667",
+    "whatsappNumero": "351930466667",
+    "email": "",
+    "whatsappMensagemHero": "Olá Fox Detail! Gostaria de pedir informações e um orçamento para a minha viatura.",
+    "whatsappMensagemFlutuante": "Olá Fox Detail! Vi o vosso site e gostaria de saber mais sobre os vossos serviços de detailing automóvel em Viseu.",
+    "instagramUrl": "",
+    "instagramHandle": "",
+    "moradaLinha": "Viseu",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Fox+Detail+Viseu",
+    "googleReviewsUrl": "https://www.google.com/maps/search/?api=1&query=Fox+Detail+Viseu",
+    "horario": [
+      {
+        "dias": "Atendimento",
+        "horas": [
+          "Sob marcação (consulte via WhatsApp)"
+        ]
+      }
+    ],
+    "horariosJsonLd": [],
+    "horarioCurto": "Atendimento por marcação",
+    "notaAtendimento": "Atendimento por marcação em Viseu · Orçamento sob consulta",
+    "livroReclamacoesUrl": "https://www.livroreclamacoes.pt/Inicio/"
+  },
+  "hero": {
+    "eyebrow": "VISEU · ★ 5,0 GOOGLE (12 AVALIAÇÕES)",
+    "titulo": "Detailing Automóvel & Correção de Pintura em Viseu",
+    "subtitulo": "Estúdio especializado em lavagem técnica, polimento e correção de pintura, proteção hidrofóbica, impermeabilização de capotas e detalhe de interiores para viaturas do dia a dia, desportivos e clássicos.",
+    "imagemFundo": "/images/hero.webp?v=1",
+    "imagemAlt": "Comparação 50/50 de correção de pintura sob iluminação técnica na Fox Detail em Viseu",
+    "ctaPrincipal": "Configure o Seu Serviço",
+    "ctaWhatsapp": "Falar no WhatsApp"
+  },
+  "servicosInfo": {
+    "eyebrow": "Serviços",
+    "titulo": "Detailing técnico, correção e proteção",
+    "subtitulo": "Seis áreas de atuação no nosso estúdio em Viseu. Cada orçamento é preparado sob consulta no WhatsApp de acordo com o modelo e o estado real da viatura."
+  },
+  "servicos": [
+    {
+      "id": "polimento-correcao-pintura-viseu",
+      "numero": "01",
+      "titulo": "Polimento Técnico & Correção de Pintura",
+      "duracao": "1–2 dias",
+      "duracaoMinutos": [
+        480,
+        960
+      ],
+      "descricao": "Remoção de riscos superficiais, hologramas e marcas de lavagem (swirls) com iluminação de inspeção, devolvendo profundidade de cor e brilho espelhado."
+    },
+    {
+      "id": "protecao-ceramica-hidrofobica-viseu",
+      "numero": "02",
+      "titulo": "Proteção Cerâmica & Hidrofóbica",
+      "duracao": "Sob consulta",
+      "duracaoMinutos": null,
+      "descricao": "Aplicação de revestimentos protetores para facilitar a manutenção, repelir água e sujidade e prolongar o acabamento após a correção de pintura."
+    },
+    {
+      "id": "lavagem-detalhe-exterior-viseu",
+      "numero": "03",
+      "titulo": "Lavagem Técnica & Descontaminação",
+      "duracao": "~2h–4h",
+      "duracaoMinutos": [
+        120,
+        240
+      ],
+      "descricao": "Pré-lavagem com espuma ativa, lavagem segura sem riscos, descontaminação química e mecânica da pintura e secagem cuidada em estúdio."
+    },
+    {
+      "id": "detalhe-jantes-cavas-viseu",
+      "numero": "04",
+      "titulo": "Detalhe de Jantes, Cavas & Travões",
+      "duracao": "~3h–6h",
+      "duracaoMinutos": [
+        180,
+        360
+      ],
+      "descricao": "Limpeza profunda e descontaminação férrica de jantes, cavas de roda e componentes de travagem, incluindo remoção de rodas para acesso total quando solicitado."
+    },
+    {
+      "id": "impermeabilizacao-capotas-viseu",
+      "numero": "05",
+      "titulo": "Limpeza & Impermeabilização de Capotas",
+      "duracao": "~3h–4h",
+      "duracaoMinutos": [
+        180,
+        240
+      ],
+      "descricao": "Higienização delicada e aplicação de impermeabilizante protetor em capotas em lona de viaturas cabriolet, preservando cor e repelência à água."
+    },
+    {
+      "id": "higienizacao-interiores-classicos-viseu",
+      "numero": "06",
+      "titulo": "Higienização de Interiores & Clássicos",
+      "duracao": "1 dia",
+      "duracaoMinutos": [
+        360,
+        480
+      ],
+      "descricao": "Limpeza detalhada e condicionamento de bancos em tecido ou pele, tabliers, volantes e quartelas com atenção redobrada a interiores clássicos e desportivos."
+    }
+  ],
+  "antesDepoisInfo": {
+    "eyebrow": "Antes & Depois",
+    "titulo": "Resultados reais em estúdio",
+    "subtitulo": "Cada intervenção é executada sob inspeção luminosa rigorosa para garantir acabamentos uniformes e duradouros."
+  },
+  "antesDepois": [],
+  "videosInfo": {
+    "eyebrow": "Em Ação no Estúdio",
+    "titulo": "O processo, sem filtros",
+    "subtitulo": "Acompanhe o cuidado técnico dedicado a cada viatura no estúdio Fox Detail em Viseu."
+  },
+  "videosEstudio": [],
+  "galeriaInfo": {
+    "eyebrow": "Galeria",
+    "titulo": "Trabalhos reais, assinatura Fox Detail",
+    "subtitulo": "Algumas das viaturas que passaram pelo nosso estúdio em Viseu. Toque em qualquer imagem para ampliar."
+  },
+  "galeria": [
+    {
+      "src": "/images/galeria-01.webp?v=1",
+      "titulo": "Porsche 911 Carrera 4",
+      "detalhe": "Detalhe de Jantes & Cavas",
+      "alt": "Porsche 911 Carrera 4 Cabriolet preto no estúdio Fox Detail com jantes desmontadas para detalhe profundo"
+    },
+    {
+      "src": "/images/galeria-02.webp?v=1",
+      "titulo": "Audi RS3 Sportback",
+      "detalhe": "Lavagem Técnica & Espuma Ativa",
+      "alt": "Audi RS3 Sportback branco durante lavagem técnica com espuma ativa no estúdio Fox Detail em Viseu"
+    },
+    {
+      "src": "/images/galeria-03.webp?v=1",
+      "titulo": "Correção de Pintura 50/50",
+      "detalhe": "Polimento & Reflexão Espelhada",
+      "alt": "Capô preto com fita de comparação 50/50 após polimento técnico sob iluminação LED na Fox Detail"
+    },
+    {
+      "src": "/images/galeria-04.webp?v=1",
+      "titulo": "Capota em Lona",
+      "detalhe": "Aplicação de Impermeabilizante",
+      "alt": "Aplicação manual de produto impermeabilizante numa capota em lona preta no estúdio Fox Detail"
+    },
+    {
+      "src": "/images/galeria-05.webp?v=1",
+      "titulo": "Alfa Romeo Clássico",
+      "detalhe": "Higienização & Detalhe de Interior",
+      "alt": "Interior clássico de Alfa Romeo com bancos e volante detalhados e higienizados na Fox Detail em Viseu"
+    },
+    {
+      "src": "/images/galeria-06.webp?v=1",
+      "titulo": "Abarth 500",
+      "detalhe": "Proteção Hidrofóbica",
+      "alt": "Pormenor de gotas de água repelidas no capô branco de um Abarth 500 após proteção hidrofóbica"
+    }
+  ],
+  "sobre": {
+    "eyebrow": "Sobre Nós",
+    "titulo": "Rigor técnico e atenção ao pormenor em Viseu",
+    "paragrafos": [
+      "Na Fox Detail trabalhamos cada viatura com tempo dedicado, iluminação de inspeção controlada e produtos adequados a cada superfície. Desde desportivos e clássicos até viaturas de utilização diária, o foco está sempre na preservação e valorização real do automóvel.",
+      "Executamos lavagem técnica, correção de pintura, proteção hidrofóbica, detalhe de jantes com remoção de rodas, impermeabilização de capotas e higienização de interiores — tudo por marcação em Viseu, com classificação máxima de 5,0 ★ em 12 avaliações no Google."
+    ],
+    "indicadores": [
+      {
+        "valor": "5,0 ★",
+        "legenda": "12 avaliações Google"
+      },
+      {
+        "valor": "Viseu",
+        "legenda": "Estúdio dedicado"
+      },
+      {
+        "valor": "Marcação",
+        "legenda": "Atendimento personalizado"
+      }
+    ]
+  },
+  "avaliacoes": {
+    "notaMedia": "5,0",
+    "notaSchema": 5.0,
+    "totalAvaliacoes": 12,
+    "eyebrow": "Avaliações Google",
+    "titulo": "Reconhecimento de quem confia a sua viatura",
+    "subtitulo": "Média máxima de 5,0 ★ em 12 avaliações reais no Google Maps em Viseu. Qualidade visível na pintura, rigor nos interiores e atenção ao detalhe.",
+    "destaques": [
+      {
+        "numero": "01",
+        "titulo": "Correção de Pintura & Brilho Real",
+        "texto": "Inspeção cuidada e polimento técnico para eliminar marcas de lavagem e recuperar a profundidade da cor."
+      },
+      {
+        "numero": "02",
+        "titulo": "Proteção & Facilidade de Lavagem",
+        "texto": "Tratamentos hidrofóbicos e impermeabilização de capotas pensados para proteger contra intempéries e sujidade."
+      },
+      {
+        "numero": "03",
+        "titulo": "Cuidado em Desportivos & Clássicos",
+        "texto": "Protocolos seguros aplicados em modelos exigentes, interiores clássicos, jantes e cavas de roda."
+      },
+      {
+        "numero": "04",
+        "titulo": "Atendimento Próximo por Marcação",
+        "texto": "Avaliação clara das necessidades da viatura e acompanhamento direto por WhatsApp em Viseu."
+      }
+    ]
+  },
+  "configurador": {
+    "eyebrow": "Orçamento Personalizado",
+    "titulo": "Configure o Seu Serviço",
+    "subtitulo": "Selecione o porte da viatura, o serviço principal e os extras pretendidos. O pedido segue pronto e formatado para o nosso WhatsApp.",
+    "servicoPadrao": "polimento-correcao-pintura-viseu",
+    "placeholderNome": "Ex.: Ricardo Mendes",
+    "placeholderViatura": "Ex.: Audi RS3, Porsche 911, Abarth 500",
+    "portes": [
+      {
+        "id": "citadino-berlina",
+        "label": "Citadino / Berlina",
+        "fator": 1
+      },
+      {
+        "id": "suv-familiar",
+        "label": "SUV / Familiar",
+        "fator": 1.15
+      },
+      {
+        "id": "desportivo-supercarro",
+        "label": "Desportivo / Cabriolet",
+        "fator": 1.25
+      },
+      {
+        "id": "classico-colecao",
+        "label": "Clássico / Coleção",
+        "fator": 1.25
+      }
+    ],
+    "extras": [
+      {
+        "id": "protecao-hidrofobica-vidros",
+        "label": "Tratamento Hidrofóbico de Vidros",
+        "sobConsulta": true
+      },
+      {
+        "id": "descontaminacao-jantes-cavas",
+        "label": "Detalhe de Jantes com Remoção de Rodas",
+        "sobConsulta": true
+      },
+      {
+        "id": "impermeabilizacao-capota",
+        "label": "Impermeabilização de Capota",
+        "minutos": [
+          120,
+          180
+        ]
+      },
+      {
+        "id": "higienizacao-bancos-pele",
+        "label": "Higienização & Condicionamento de Pele",
+        "sobConsulta": true
+      },
+      {
+        "id": "camada-protecao-ceramica",
+        "label": "Selagem / Proteção Cerâmica",
+        "sobConsulta": true
+      }
+    ]
+  },
+  "faqInfo": {
+    "eyebrow": "FAQ",
+    "titulo": "Perguntas frequentes"
+  },
+  "faq": [
+    {
+      "pergunta": "Como posso marcar um serviço na Fox Detail em Viseu?",
+      "resposta": "Trabalhamos por marcação prévia para garantir total dedicação a cada viatura. Pode contactar-nos diretamente por telefone ou WhatsApp através do número +351 930 466 667 para combinar disponibilidade e horário."
+    },
+    {
+      "pergunta": "Como são calculados os orçamentos de detailing?",
+      "resposta": "Cada viatura tem necessidades distintas consoante o tamanho, a cor e o estado da pintura ou do interior. Preparamos todos os orçamentos sob consulta através do WhatsApp ou mediante avaliação presencial."
+    },
+    {
+      "pergunta": "Trabalham com cabriolets e viaturas clássicas?",
+      "resposta": "Sim. Executamos limpeza e impermeabilização de capotas em lona, bem como higienização e detalhe cuidado em interiores e pinturas de desportivos e automóveis clássicos."
+    },
+    {
+      "pergunta": "Quanto tempo demora um polimento ou proteção de pintura?",
+      "resposta": "Lavagens técnicas e tratamentos pontuais variam entre meio dia e um dia. Já serviços de polimento técnico com correção de pintura e proteção requerem normalmente entre 1 e 2 dias no estúdio."
+    }
+  ],
+  "rodape": {
+    "notaRascunho": "Rascunho Privado de Demonstração — Desenvolvido por Tomás Pinheiro Digital"
+  }
+}

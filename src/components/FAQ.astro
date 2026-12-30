@@ -1,0 +1,90 @@
+---
+import { cliente } from '@data/cliente';
+import SectionHeading from '@components/SectionHeading.astro';
+
+const { faqInfo, faq } = cliente;
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({
+    '@type': 'Question',
+    name: f.pergunta,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: f.resposta,
+    },
+  })),
+};
+---
+
+<section id="faq" class="border-t border-white/10 bg-[#050505] py-20 lg:py-28">
+  <div class="mx-auto max-w-3xl px-4 sm:px-6">
+    <SectionHeading eyebrow={faqInfo.eyebrow} titulo={faqInfo.titulo} align="center" />
+
+    <div data-faq-list data-reveal-group class="mt-12 border-t border-white/10">
+      {faq.map((item, idx) => (
+        <div data-reveal data-faq-item class="border-b border-white/10">
+          <h3 class="m-0">
+            <button
+              type="button"
+              id={`faq-trigger-${idx}`}
+              aria-expanded="false"
+              aria-controls={`faq-panel-${idx}`}
+              data-faq-trigger
+              class="group flex w-full cursor-pointer items-center justify-between gap-6 py-6 text-left font-display text-lg font-medium text-[#FAFAFA] transition-colors hover:text-marca-brilho"
+            >
+              <span>{item.pergunta}</span>
+              <span
+                class="faq-icon flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/15 text-xl leading-none text-[#FAFAFA] group-hover:border-marca-borda"
+                aria-hidden="true"
+              >
+                +
+              </span>
+            </button>
+          </h3>
+          <div
+            id={`faq-panel-${idx}`}
+            role="region"
+            aria-labelledby={`faq-trigger-${idx}`}
+            data-faq-panel
+            class="faq-panel"
+          >
+            <div class="faq-panel-inner">
+              <p class="pb-6 pr-12 leading-relaxed text-[#A1A1AA]">{item.resposta}</p>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+</section>
+
+<script>
+  const faqList = document.querySelector<HTMLElement>('[data-faq-list]');
+  if (faqList) {
+    const items = Array.from(faqList.querySelectorAll<HTMLElement>('[data-faq-item]'));
+
+    const setItemOpen = (item: HTMLElement, open: boolean): void => {
+      const trigger = item.querySelector<HTMLButtonElement>('[data-faq-trigger]');
+      const panel = item.querySelector<HTMLElement>('[data-faq-panel]');
+      if (!trigger || !panel) return;
+      trigger.setAttribute('aria-expanded', String(open));
+      panel.dataset.open = String(open);
+      panel.setAttribute('aria-hidden', String(!open));
+    };
+
+    items.forEach((item) => {
+      setItemOpen(item, false);
+      const trigger = item.querySelector<HTMLButtonElement>('[data-faq-trigger]');
+      trigger?.addEventListener('click', () => {
+        const willOpen = trigger.getAttribute('aria-expanded') !== 'true';
+        items.forEach((other) => {
+          if (other !== item) setItemOpen(other, false);
+        });
+        setItemOpen(item, willOpen);
+      });
+    });
+  }
+</script>

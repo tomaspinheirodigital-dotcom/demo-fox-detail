@@ -1,0 +1,239 @@
+---
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '@fontsource/inter/600.css';
+import '@fontsource/space-grotesk/500.css';
+import '@fontsource/space-grotesk/600.css';
+import '@fontsource/space-grotesk/700.css';
+import '../styles/global.css';
+import { cliente, getRedesSociais } from '@data/cliente';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title = cliente.identidade.tituloSeo, description = cliente.identidade.descricaoSeo } =
+  Astro.props;
+
+const siteBase = Astro.site ?? new URL(Astro.url.origin);
+const canonical = new URL(Astro.url.pathname, siteBase).href;
+const ogImage = new URL(cliente.identidade.ogImage, siteBase).href;
+
+const redesSociaisUrls = getRedesSociais(cliente.contactos).map((r) => r.url);
+const email = cliente.contactos.email?.trim();
+const fundador = cliente.identidade.fundador?.trim();
+const horariosJsonLd = cliente.contactos.horariosJsonLd ?? [];
+
+const temaStyle = [
+  `--cor-principal: ${cliente.tema.principal}`,
+  `--cor-brilho: ${cliente.tema.brilho}`,
+  `--cor-hover: ${cliente.tema.hover}`,
+  `--cor-borda: ${cliente.tema.borda}`,
+  `--cta-fundo: ${cliente.tema.ctaFundo}`,
+  `--cta-texto: ${cliente.tema.ctaTexto}`,
+  `--cta-hover-texto: ${cliente.tema.ctaHoverTexto}`,
+].join('; ');
+
+const schemaNegocio = {
+  '@context': 'https://schema.org',
+  '@type': 'AutoWash',
+  name: cliente.identidade.nome,
+  description,
+  url: canonical,
+  image: ogImage,
+  logo: new URL(cliente.logo.src, siteBase).href,
+  ...(redesSociaisUrls.length > 0 ? { sameAs: redesSociaisUrls } : {}),
+  ...(email ? { email } : {}),
+  ...(fundador
+    ? {
+        founder: {
+          '@type': 'Person',
+          name: fundador,
+        },
+      }
+    : {}),
+  telephone: cliente.contactos.telefoneHref,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: cliente.identidade.moradaRua,
+    postalCode: cliente.identidade.codigoPostal,
+    addressLocality: cliente.identidade.localidade,
+    addressCountry: 'PT',
+  },
+  hasMap: cliente.contactos.googleMapsUrl,
+  areaServed: cliente.identidade.zonaAtuacao,
+  ...(horariosJsonLd.length > 0
+    ? {
+        openingHoursSpecification: horariosJsonLd.map((h) => ({
+          '@type': 'OpeningHoursSpecification',
+          dayOfWeek: h.dayOfWeek,
+          opens: h.opens,
+          closes: h.closes,
+        })),
+      }
+    : {}),
+  ...(cliente.avaliacoes.totalAvaliacoes > 0
+    ? {
+        aggregateRating: {
+          '@type': 'AggregateRating',
+          ratingValue: cliente.avaliacoes.notaSchema,
+          reviewCount: cliente.avaliacoes.totalAvaliacoes,
+          bestRating: 5,
+        },
+      }
+    : {}),
+};
+---
+
+<!doctype html>
+<html lang="pt-PT" class="dark" style={temaStyle}>
+  <head>
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#050505" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- Rascunho privado de demonstração: remover esta linha ao publicar o site final -->
+    <meta name="robots" content="noindex, nofollow" />
+
+    <!-- Pré-carregar a imagem do hero (LCP) -->
+    <link
+      rel="preload"
+      as="image"
+      href={cliente.hero.imagemFundo}
+      type="image/webp"
+      fetchpriority="high"
+    />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_PT" />
+    <meta property="og:site_name" content={cliente.identidade.nome} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/webp" />
+    <meta property="og:image:width" content="1600" />
+    <meta property="og:image:height" content="900" />
+    <meta property="og:image:alt" content={cliente.identidade.ogImageAlt} />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <!-- Dados estruturados locais (SEO Google) -->
+    <script type="application/ld+json" set:html={JSON.stringify(schemaNegocio)} />
+  </head>
+  <body class="min-h-screen bg-[#050505] font-sans text-[#FAFAFA] antialiased selection:bg-marca/35 selection:text-white">
+    <!-- Barra de progresso de scroll fixa no topo -->
+    <div
+      id="scroll-progress-bar"
+      aria-hidden="true"
+      class="pointer-events-none fixed top-0 left-0 z-50 h-[2px] w-full origin-left scale-x-0 bg-marca"
+    ></div>
+
+    <slot />
+
+    <script>
+      const progressBar = document.getElementById('scroll-progress-bar');
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      let scrollTicking = false;
+      function updateScrollProgress(): void {
+        scrollTicking = false;
+        if (!progressBar) return;
+        const scrollTop = window.scrollY;
+        const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        const progress = maxScroll > 0 ? Math.min(1, Math.max(0, scrollTop / maxScroll)) : 0;
+        progressBar.style.transform = `scaleX(${progress.toFixed(4)})`;
+      }
+
+      const scheduleScrollUpdate = () => {
+        if (!scrollTicking) {
+          scrollTicking = true;
+          requestAnimationFrame(updateScrollProgress);
+        }
+      };
+
+      window.addEventListener('scroll', scheduleScrollUpdate, { passive: true });
+      window.addEventListener('resize', scheduleScrollUpdate, { passive: true });
+      updateScrollProgress();
+
+      // Scroll-reveal escalonado (data-reveal + data-reveal-group)
+      document.querySelectorAll<HTMLElement>('[data-reveal-group]').forEach((group) => {
+        const items = group.querySelectorAll<HTMLElement>('[data-reveal]');
+        items.forEach((item, idx) => {
+          item.style.setProperty('--reveal-delay', `${Math.min(idx * 75, 375)}ms`);
+        });
+      });
+
+      const revealItems = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
+      if (prefersReduced || !('IntersectionObserver' in window)) {
+        revealItems.forEach((el) => el.classList.add('is-revealed'));
+      } else if (revealItems.length > 0) {
+        const revealObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              const target = entry.target as HTMLElement;
+              target.classList.add('is-revealed');
+              revealObserver.unobserve(target);
+            });
+          },
+          { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
+        );
+        revealItems.forEach((el) => revealObserver.observe(el));
+      }
+
+      // Efeito spotlight à volta do cursor (apenas em dispositivos com hover)
+      const canHover = window.matchMedia('(hover: hover)').matches;
+      if (canHover && !prefersReduced) {
+        let activeCard: HTMLElement | null = null;
+        let pointerX = 0;
+        let pointerY = 0;
+        let spotlightRaf = 0;
+
+        const paintSpotlight = (): void => {
+          spotlightRaf = 0;
+          if (!activeCard) return;
+          const rect = activeCard.getBoundingClientRect();
+          activeCard.style.setProperty('--mouse-x', `${(pointerX - rect.left).toFixed(1)}px`);
+          activeCard.style.setProperty('--mouse-y', `${(pointerY - rect.top).toFixed(1)}px`);
+        };
+
+        document.addEventListener(
+          'pointermove',
+          (event) => {
+            if (event.pointerType && event.pointerType !== 'mouse' && event.pointerType !== 'pen') {
+              return;
+            }
+            const card =
+              event.target instanceof Element
+                ? event.target.closest<HTMLElement>('.card-interativo')
+                : null;
+            if (!card) {
+              activeCard = null;
+              return;
+            }
+            activeCard = card;
+            pointerX = event.clientX;
+            pointerY = event.clientY;
+            if (!spotlightRaf) {
+              spotlightRaf = requestAnimationFrame(paintSpotlight);
+            }
+          },
+          { passive: true }
+        );
+      }
+    </script>
+  </body>
+</html>

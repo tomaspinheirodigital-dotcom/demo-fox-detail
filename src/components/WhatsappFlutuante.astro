@@ -1,0 +1,68 @@
+---
+import { cliente } from '@data/cliente';
+import { buildWhatsappUrl } from '@utils/links';
+
+const whatsappHref = buildWhatsappUrl(
+  cliente.contactos.whatsappNumero,
+  cliente.contactos.whatsappMensagemFlutuante
+);
+---
+
+<a
+  id="whatsapp-flutuante"
+  href={whatsappHref}
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label={`Falar pelo WhatsApp com a ${cliente.identidade.nome}`}
+  aria-hidden="true"
+  tabindex="-1"
+  class="pointer-events-none fixed right-4 bottom-4 z-50 inline-flex translate-y-2 items-center gap-2.5 rounded-full border border-white/15 bg-[#121215]/90 p-3.5 text-[#FAFAFA] opacity-0 shadow-xl shadow-black/60 backdrop-blur transition duration-300 ease-out hover:scale-105 hover:border-white/30 motion-reduce:transition-none sm:right-6 sm:bottom-6 sm:px-4 sm:py-3"
+>
+  <svg class="h-6 w-6 shrink-0 text-[#25D366]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M12.031 2C6.508 2 2.028 6.479 2.028 12.002c0 1.763.46 3.485 1.334 5.004L2 22l5.115-1.341a9.97 9.97 0 004.916 1.292h.004c5.522 0 10.002-4.48 10.002-10.002C22.037 6.479 17.554 2 12.031 2zm5.825 14.212c-.244.687-1.428 1.314-1.976 1.394-.503.073-1.156.104-1.864-.122-.43-.137-.983-.32-1.693-.627-2.978-1.285-4.922-4.294-5.07-4.492-.149-.198-1.21-1.611-1.21-3.073 0-1.462.765-2.181 1.037-2.478.272-.298.594-.372.792-.372.198 0 .396.002.569.01.183.009.429-.07.671.512.247.595.842 2.056.916 2.205.074.149.124.322.025.52-.099.198-.149.322-.297.496-.148.173-.312.387-.446.52-.148.148-.302.31-.13.607.173.298.769 1.269 1.652 2.057 1.135 1.012 2.092 1.326 2.389 1.474.297.149.471.124.644-.074.173-.198.742-.866.94-1.164.198-.298.396-.248.668-.149.272.1 1.732.817 2.029.966.297.149.495.223.569.347.074.124.074.719-.17 1.406z" />
+  </svg>
+  <span class="hidden text-xs font-semibold tracking-tight sm:inline">WhatsApp</span>
+</a>
+
+<script>
+  const btn = document.getElementById('whatsapp-flutuante') as HTMLAnchorElement | null;
+
+  if (btn) {
+    const setVisible = (visible: boolean) => {
+      btn.classList.toggle('opacity-100', visible);
+      btn.classList.toggle('translate-y-0', visible);
+      btn.classList.toggle('opacity-0', !visible);
+      btn.classList.toggle('pointer-events-none', !visible);
+      btn.classList.toggle('translate-y-2', !visible);
+
+      if (visible) {
+        btn.removeAttribute('aria-hidden');
+        btn.removeAttribute('tabindex');
+      } else {
+        if (document.activeElement === btn) {
+          btn.blur();
+        }
+        btn.setAttribute('aria-hidden', 'true');
+        btn.setAttribute('tabindex', '-1');
+      }
+    };
+
+    const hero =
+      document.querySelector<HTMLElement>('#inicio, #topo') ??
+      document.querySelector<HTMLElement>('main > section:first-child');
+
+    if (!hero || !('IntersectionObserver' in window)) {
+      setVisible(true);
+    } else {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          const entry = entries[entries.length - 1];
+          if (!entry) return;
+          setVisible(!entry.isIntersecting);
+        },
+        { rootMargin: '-64px 0px 0px 0px', threshold: 0 }
+      );
+      observer.observe(hero);
+    }
+  }
+</script>

@@ -1,0 +1,89 @@
+---
+import { cliente } from '@data/cliente';
+import { buildWhatsappUrl } from '@utils/links';
+import SectionHeading from '@components/SectionHeading.astro';
+
+const { sobre, contactos, estudio } = cliente;
+const estudioObjectPosition = estudio.objectPosition?.trim() || 'object-center';
+const whatsappHref = buildWhatsappUrl(
+  contactos.whatsappNumero,
+  contactos.whatsappMensagemHero
+);
+---
+
+<section id="sobre" class="border-t border-white/10 bg-[#0E0E10] py-20 lg:py-28">
+  <div class="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16">
+    <figure
+      data-reveal
+      class="overflow-hidden rounded-2xl border border-white/10 bg-[#121215]"
+    >
+      <img
+        src={estudio.src}
+        alt={estudio.alt}
+        width="900"
+        height="1125"
+        loading="lazy"
+        decoding="async"
+        class={`aspect-[4/5] w-full object-cover ${estudioObjectPosition}`}
+      />
+    </figure>
+
+    <div>
+      <SectionHeading eyebrow={sobre.eyebrow} titulo={sobre.titulo} />
+
+      <div data-reveal class="mt-6 space-y-4 text-base leading-relaxed text-[#A1A1AA]">
+        {sobre.paragrafos.map((p) => <p>{p}</p>)}
+      </div>
+
+      <dl data-reveal-group class="mt-8 grid grid-cols-3 gap-3">
+        {sobre.indicadores.map((ind) => {
+          const hasStar = ind.valor.includes('★');
+          const [antes, depois] = hasStar ? ind.valor.split('★') : [ind.valor, ''];
+          return (
+            <div
+              data-reveal
+              class="card-interativo rounded-xl border border-white/10 bg-[#121215] p-4 text-center"
+            >
+              <dt class="sr-only">{ind.legenda}</dt>
+              <dd>
+                <span class="block font-display text-lg font-bold text-[#FAFAFA] sm:text-xl">
+                  {hasStar ? (
+                    <>
+                      {antes}
+                      <span class="text-marca-brilho" aria-hidden="true">★</span>
+                      {depois}
+                    </>
+                  ) : (
+                    ind.valor
+                  )}
+                </span>
+                <span class="mt-1 block text-xs leading-tight text-[#A1A1AA]">{ind.legenda}</span>
+              </dd>
+            </div>
+          );
+        })}
+      </dl>
+
+      <div data-reveal class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
+        <a
+          href={contactos.googleMapsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/5 px-6 py-3 text-sm font-semibold text-[#FAFAFA] transition hover:bg-white/10"
+        >
+          <span>Como Chegar</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a
+          href={whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center gap-2 text-sm font-medium text-[#A1A1AA] transition hover:text-[#FAFAFA]"
+        >
+          <span>Falar no WhatsApp</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
